@@ -16,27 +16,6 @@ Pizza Prime është një aplikacion i plotë web për një restorant modern (pic
 - **Databaza:** MySQL
 - **Dizajni:** Google Fonts (Poppins), FontAwesome (opsionale), Unsplash (për banner).
 
-## 🚀 Si ta Instalosh Projektin (Installation)
-
-Për ta ekzekutuar këtë projekt në kompjuterin tënd, ndiq këto hapa:
-
-### 1. Kërkesat (Prerequisites)
-- [XAMPP](https://www.apachefriends.org/) (ose WAMP/MAMP) i instaluar.
-- Git (opsionale, për ta klonuar).
-
-### 2. Hapat
-1. **Shkarko projektin** (ose klonoje me `git clone`).
-2. **Zhvendose projektin** në folderin e serverit tënd lokal:
-   - Për XAMPP: `C:\xampp\htdocs\Pizza Prime`
-3. **Ndiz XAMPP:** Hap XAMPP Control Panel dhe ndiz **Apache** dhe **MySQL**.
-4. **Krijo Databazën:**
-   - Hap [http://localhost/phpmyadmin](http://localhost/phpmyadmin).
-   - Krijo një databazë të re me emrin `urbanpizza_db`.
-   - Shko te skeda **Import** dhe ngarko file-in `database.sql` që ndodhet në këtë repository.
-5. **Konfiguro lidhjen me databazën:**
-   - Hap file-in `config.php` dhe sigurohu që të dhënat përputhen me serverin tënd:
-     ```php
-     $host = "localhost";
-     $dbname = "urbanpizza_db";
-     $username = "root";
-     $password = "";
+## 👩‍💻 Autore
+**Erleta Mehmeti** 
+- GitHub: [@ErletaMehmeti](https://github.com/ErletaMehmeti)
