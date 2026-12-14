@@ -1,5 +1,4 @@
 <?php 
-// Lidhim databazën me header-in që të jetë në dispozicion kudo
 require_once __DIR__ . '/../config/database.php'; 
 ?>
 <!DOCTYPE html>
@@ -9,15 +8,13 @@ require_once __DIR__ . '/../config/database.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pizza Prime</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <!-- Rruga absolute për CSS -->
-    <link rel="stylesheet" href="public/css/style.css">
 </head>
 <body>
 
     <div class="top-nav">
-        <a href="/Pizza%20Prime/index.php" class="active">Ballina</a>
-        <a href="#">Rreth Nesh</a>
-        <a href="#">Kontakt</a>
+        <a href="index.php" class="active">Ballina</a>
+        <a href="rreth-nesh.php">Rreth Nesh</a>
+        <a href="kontakt.php">Kontakt</a>
     </div>
 
     <header class="main-nav">
@@ -27,8 +24,8 @@ require_once __DIR__ . '/../config/database.php';
         
         <div class="nav-actions">
             <div class="city">📍 Prishtinë, Kosovë</div>
-            <a href="/Pizza%20Prime/apliko.php" class="btn-outline">Apliko</a>
-            <button class="btn-solid">Hyr</button>
-            <div class="cart-icon">🛒</div>
+            <a href="apliko.php" class="btn-outline">Apliko</a>
+            <a href="hyr.php" class="btn-solid">Hyr</a>
+            <a href="shporta.php" class="cart-icon">🛒</a>
         </div>
     </header>

@@ -7,93 +7,150 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-    body { background: #f9f9f9; color: #333; overflow-x: hidden; }
+    body { background: #fff8f8; color: #333; overflow-x: hidden; }
+    .top-nav { display: flex; gap: 30px; padding: 15px 10%; font-size: 14px; border-bottom: 1px solid #f5c6cb; }
+    .top-nav a { color: #6c757d; text-decoration: none; transition: 0.3s; }
+    .top-nav a:hover { color: #c90000; }
+    .top-nav a.active { color: #c90000; font-weight: 600; }
 
-    /* NAVBAR */
-    .main-nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 10%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
-    .logo-text { font-size: 32px; font-weight: 800; color: #c90000; font-style: italic; letter-spacing: -1px; }
-    .btn-outline { border: 2px solid #3cb54a; color: #3cb54a; padding: 10px 25px; border-radius: 5px; text-decoration: none; font-weight: 600; transition: 0.3s; }
-    .btn-outline:hover { background: #3cb54a; color: white; }
+    .main-nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 10%; background: #fce4e4; box-shadow: 0 2px 10px rgba(201, 0, 0, 0.05); }
+    .logo-text { font-size: 32px; font-weight: 800; color: #c90000; font-style: italic; }
+    .btn-outline { border: 1px solid #c90000; color: #c90000; padding: 8px 20px; border-radius: 5px; text-decoration: none; font-weight: 600; transition: 0.3s;}
+    .btn-outline:hover { background: #c90000; color: white; }
 
-    /* HEADER */
-    .page-header { background: #005c3a; color: white; text-align: center; padding: 80px 20px; }
-    .page-header h1 { font-size: 42px; font-weight: 800; margin-bottom: 10px; }
-    .page-header p { font-size: 18px; opacity: 0.8; }
+    .page-header { text-align: center; padding: 60px 20px 30px; }
+    .page-header h1 { font-size: 42px; font-weight: 800; color: #c90000; margin-bottom: 10px; }
+    .page-header p { font-size: 18px; color: #495057; }
 
-    /* KONTAKTI */
-    .contact-container { max-width: 1100px; margin: -40px auto 80px; padding: 0 20px; display: flex; gap: 30px; flex-wrap: wrap; }
+    .contact-container { max-width: 1100px; margin: 0 auto 60px; padding: 0 20px; display: flex; gap: 40px; flex-wrap: wrap; align-items: flex-start; }
+
+    .contact-info { flex: 1; min-width: 320px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     
-    /* Info Boxes */
-    .contact-info { flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 20px; }
-    .info-box { background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); display: flex; align-items: center; gap: 20px; transition: 0.3s; }
-    .info-box:hover { transform: translateX(5px); border-left: 4px solid #3cb54a; }
-    .info-icon { font-size: 30px; background: #e8f5e9; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #3cb54a; }
-    .info-text h3 { font-size: 18px; color: #222; margin-bottom: 5px; }
-    .info-text p { color: #666; font-size: 15px; }
+    .info-box { 
+        background: #ffffff; padding: 35px 20px; border-radius: 15px; 
+        box-shadow: 0 5px 15px rgba(201, 0, 0, 0.05); text-align: center;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+        border: 1px solid #f5c6cb;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        position: relative;
+        overflow: hidden;
+    }
+    .info-box:hover { 
+        transform: translateY(-10px) scale(1.02); 
+        box-shadow: 0 20px 40px rgba(201, 0, 0, 0.15);
+        border-color: #c90000;
+    }
+    
+    .info-icon { 
+        font-size: 36px; background: #fff5f5; width: 80px; height: 80px; 
+        display: flex; align-items: center; justify-content: center; 
+        border-radius: 50%; margin-bottom: 20px; transition: 0.5s ease;
+        box-shadow: 0 5px 15px rgba(201, 0, 0, 0.1);
+    }
 
-    /* Formulari */
-    .contact-form { flex: 1.5; min-width: 300px; background: #fff; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
-    .contact-form h2 { font-size: 28px; color: #005c3a; margin-bottom: 25px; }
+    .info-box:hover .info-icon { 
+        background: #c90000; 
+        transform: rotateY(360deg);
+        box-shadow: 0 8px 20px rgba(201, 0, 0, 0.4);
+    }
+    
+    .info-text h3 { font-size: 18px; color: #212529; margin-bottom: 8px; font-weight: 700;}
+    .info-text p { color: #6c757d; font-size: 14px; line-height: 1.6;}
+    .contact-form { 
+        flex: 1.2; min-width: 320px; background: #ffffff; padding: 40px; 
+        border-radius: 15px; box-shadow: 0 10px 30px rgba(201, 0, 0, 0.08); 
+        border-top: 5px solid #c90000;
+        border-left: 1px solid #f5c6cb;
+        border-right: 1px solid #f5c6cb;
+        border-bottom: 1px solid #f5c6cb;
+    }
+    .contact-form h2 { font-size: 28px; color: #c90000; margin-bottom: 25px; }
+    
     .form-group { margin-bottom: 20px; }
-    .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; color: #444; }
-    .form-group input, .form-group textarea { width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; font-size: 15px; transition: 0.3s; background: #f9f9f9;}
-    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #3cb54a; background: #fff; }
-    .submit-btn { width: 100%; padding: 15px; background: #3cb54a; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.3s; }
-    .submit-btn:hover { background: #2e9a3a; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(60, 181, 74, 0.3); }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; color: #495057; }
+    .form-group input, .form-group textarea { 
+        width: 100%; padding: 14px; border: 1px solid #f5c6cb; border-radius: 8px; 
+        font-family: inherit; font-size: 15px; background: #fffafa; transition: 0.3s;
+    }
+    
+    .form-group input:focus, .form-group textarea:focus { 
+        outline: none; border-color: #c90000; background: #fff; 
+        box-shadow: 0 0 10px rgba(201, 0, 0, 0.1);
+        transform: translateY(-2px);
+    }
+    
+    .submit-btn { 
+        width: 100%; padding: 16px; background: #c90000; color: white; border: none; 
+        border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.3s;
+    }
+    .submit-btn:hover { 
+        background: #a00000; 
+        transform: translateY(-3px); 
+        box-shadow: 0 8px 20px rgba(201, 0, 0, 0.4); 
+    }
 
-    /* FOOTER */
-    footer { background: #111; color: #aaa; text-align: center; padding: 30px; font-size: 14px; }
+    @media (max-width: 768px) {
+        .contact-container { flex-direction: column; }
+        .contact-info { grid-template-columns: 1fr; width: 100%; }
+        .contact-form { padding: 25px; width: 100%; }
+        .page-header h1 { font-size: 32px; }
+    }
 </style>
 </head>
 <body>
 
+    <div class="top-nav">
+        <a href="index.php">Ballina</a>
+        <a href="rreth-nesh.php">Rreth Nesh</a>
+        <a href="kontakt.php" class="active">Kontakt</a>
+    </div>
+
     <header class="main-nav">
         <div class="logo"><div class="logo-text">PIZZA PRIME</div></div>
-        <div class="nav-actions">
-            <a href="index.php" class="btn-outline">Kthehu në Ballinë</a>
-        </div>
+        <div class="nav-actions"><a href="index.php" class="btn-outline">Kthehu në Ballinë</a></div>
     </header>
 
-    <section class="page-header">
+    <div class="page-header">
         <h1>Na Kontaktoni</h1>
         <p>Jemi gjithmonë këtu për t'ju shërbyer. Dërgoni një mesazh ose na vizitoni!</p>
-    </section>
+    </div>
 
     <div class="contact-container">
-        
-        <!-- Të dhënat e kontaktit -->
         <div class="contact-info">
+            
             <div class="info-box">
                 <div class="info-icon">📍</div>
                 <div class="info-text">
                     <h3>Adresa</h3>
-                    <p>Rr. Agim Ramadani, Prishtinë 10000</p>
+                    <p>Rr. Agim Ramadani<br>Prishtinë 10000</p>
                 </div>
             </div>
+
             <div class="info-box">
                 <div class="info-icon">📞</div>
                 <div class="info-text">
                     <h3>Telefoni</h3>
-                    <p>+383 44 123 456</p>
+                    <p>+383 44 123 456<br>+383 49 987 654</p>
                 </div>
             </div>
+
             <div class="info-box">
                 <div class="info-icon">✉️</div>
                 <div class="info-text">
                     <h3>Email</h3>
-                    <p>info@pizzaprime.com</p>
+                    <p>info@pizzaprime.com<br>support@pizzaprime.com</p>
                 </div>
             </div>
+
             <div class="info-box">
                 <div class="info-icon">🕒</div>
                 <div class="info-text">
-                    <h3>Orari i Punës</h3>
-                    <p>E Hënë - E Diel: 10:00 - 23:00</p>
+                    <h3>Orari</h3>
+                    <p>E Hënë - E Diel<br>10:00 - 23:00</p>
                 </div>
             </div>
-        </div>
 
-        <!-- Formulari i kontaktit -->
+        </div>
         <div class="contact-form">
             <h2>Dërgo një Mesazh</h2>
             <form action="#" method="POST">
@@ -106,12 +163,8 @@
                     <input type="email" placeholder="Shkruaj email-in tënd" required>
                 </div>
                 <div class="form-group">
-                    <label>Subjekti</label>
-                    <input type="text" placeholder="Për çfarë dëshiron të kontaktohesh?" required>
-                </div>
-                <div class="form-group">
                     <label>Mesazhi</label>
-                    <textarea rows="5" placeholder="Shkruaj mesazhin tënd këtu..." required></textarea>
+                    <textarea rows="4" placeholder="Shkruaj mesazhin tënd këtu..." required></textarea>
                 </div>
                 <button type="submit" class="submit-btn">Dërgo Mesazhin</button>
             </form>
@@ -119,8 +172,5 @@
 
     </div>
 
-    <footer>
-        &copy; 2026 Pizza Prime. Të gjitha të drejtat e rezervuara.
-    </footer>
 </body>
 </html>

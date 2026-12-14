@@ -1,6 +1,6 @@
 <?php
 $host = "localhost";
-$dbname = "urbanpizza_db"; // Emri i databazës tënde
+$dbname = "pizzaprime_db";
 $username = "root";
 $password = "";
 
